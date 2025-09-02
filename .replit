@@ -1,5 +1,5 @@
 compile = "javac -classpath .:target/dependency/* -d . $(find . -type f -name '*.java')"
-run = "java -classpath .:target/dependency/* Main"
+run = "java -classpath .:target/dependency/* main.Main"
 entrypoint = "src/main/java/Main.java"
 hidden = ["**/*.class"]
 
@@ -56,11 +56,11 @@ type = "request"
 
 [debugger.interactive.launchMessage.arguments]
 classPaths = ["."]
-mainClass = "Main"
+mainClass = "main.Main"
 
 [deployment]
 build = ["javac", "-classpath", ".:target/dependency/*", "-d", ".", "$(find . -type f -name '*.java')"]
-run = ["java", "-classpath", ".:target/dependency/*", "Main"]
+run = ["sh", "-c", "java -classpath .:target/dependency/* main.Main"]
 deploymentTarget = "cloudrun"
 
 [workflows]
